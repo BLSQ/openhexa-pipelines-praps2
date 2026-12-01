@@ -428,7 +428,14 @@ def serialize(value):
 
 
 def _add_url_prefix(fname: str) -> str:
-    """Replace file names of attachments with public URLs."""
+    """Replace file names of attachments with public URLs.
+
+    A handful of restored submissions (Mauritania recovery, Nov 2026) have an already
+    prefixed URL stored as their picture field's value instead of a plain filename --
+    left untouched here, rather than prefixed a second time into a broken URL.
+    """
+    if fname and fname.startswith("http"):
+        return fname
     if fname:
         return f"https://storage.googleapis.com/hexa-public-praps/{fname}"
     else:
